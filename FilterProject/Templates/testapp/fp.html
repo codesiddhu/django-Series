@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/fp.css' %}">
+</head>
+<body>
+    <h1>siddhu</h1>
+    {% if data %}
+    <h1>
+        data is available
+    </h1>
+    <table border="3px">
+        <tr>
+            <th>name</th>
+            <th>subject</th>
+            <th>dept</th>
+            <th>date</th>
+        </tr>
+        {% for data in data %}
+         <tr>
+            <td>{{data.name |upper}}</td>
+            <td>{{data.subject |upper}}</td>
+            <td>{{data.dept |title}}</td>
+            <td>{{data.date |date:"d-m-Y"}}</td>
+         </tr>
+        {% endfor %}
+    </table>
+    {%else%}
+    <h1>no data</h1>
+    {% endif %}
+   <hr>
+   <h1>date fields predefined</h1>
+   {% for data in data%}
+   <p>{{data.date}}default date</p>
+   <p>{{data.date|date:"m-d-Y"}}</p>
+   <p>{{data.date|date:"m/d/Y"}}</p>
+   <p>{{data.date|timesince}}</p>
+   <p>{{data.date|date:"d-b-Y"}}</p>
+   {% endfor%}
+
+   <h1>Form data</h1>
+   <form action=""method='post'>
+   {{form.as_p}}
+   {% csrf_token %}
+   <input type="submit"value="submit">
+   </form>
+   <hr>
+   <p>by using form data displayes </p>
+   {% if submit %}
+   {% for data in form %}
+   <p>{{data.name}}</p>
+    <p>{{data.subjects}}</p>
+    <p>{{data.dept}}</p>
+    <p>{{data.date}}</p>
+    <p>{{name}}</p>
+   {% endfor %}
+   {%endif%}
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+    <h1>JOBS POST HERE AND INFO</h1>
+    <p>Welcome to the job portal. Find the latest job postings here.</p>
+    <a href="{% url 'hyderabad_job' %}">View Hyderabad Jobs</a>
+    <br>
+    <a href="{% url 'chennai_job' %}">View Chennai Jobs</a>
+    <br>
+    <a href="{% url 'bangloore_job' %}">View Banglore Jobs</a>
+
+</body>
+</html>

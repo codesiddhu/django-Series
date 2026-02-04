@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Results are stored here</h1>
+
+    {% if request.session.items %}
+        <h1>Welcome</h1>
+        <p>Thanks for providing information here</p>
+
+        <ul>
+            {% for key, value in request.session.items %}
+                <li>{{ key|upper }} : {{ value|title }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <h1>There is no data</h1>
+    {% endif %}
+</body>
+
+</html>

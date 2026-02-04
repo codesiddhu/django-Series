@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1">
+    <tr>
+        <th>Emp ID</th>
+        <th>Name</th>
+        <th>DOB</th>
+        <th>Address</th>
+        <th>Email</th>
+    </tr>
+
+    {% for emp in employees %}
+    <tr>
+        <td>{{ emp.empid }}</td>
+        <td>{{ emp.emp }}</td>
+        <td>{{ emp.dob }}</td>
+        <td>{{ emp.emp_address }}</td>
+        <td>{{ emp.emp_email }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+    
+</body>
+</html>

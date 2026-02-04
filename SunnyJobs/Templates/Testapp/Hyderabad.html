@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/Hyderabad.css' %}">
+</head>
+<body>
+    <h1>HYDERABAD JOBS POST HERE AND INFO</h1>
+    {% if jobs %}
+        <ul>
+        {% for job in jobs %}
+            <li>
+                <h2>{{ job.title }}</h2>
+                <p>company_name : {{ job.company }}</p>
+                <p>Location: {{ job.location }}</p>
+                <p>Posted on: {{ job.posted_date }}</p>
+                <h2>Salary :{{ job.salary }}</h2>
+                <p>Job Description: {{ job.description }}</p>
+                <h2>Eligible :{{ job.Eligible }}</h2>
+                <h2>Email :{{ job.email }}</h2>
+                <p>mobile :{{job.phone}}</p>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>No job postings available at the moment.</p>
+    {% endif %}
+    
+</body>
+</html>

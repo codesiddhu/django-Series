@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/index.css'%}">
+
+</head>
+<body>
+     {% if type == 'movies' %}
+
+    <img src="{% static 'images/movies1.webp' %}" alt="">
+    <img src="{% static 'images/movies2.webp' %}" alt="">
+    <img src="{% static 'images/movies3.webp' %}" alt="">
+    {% elif type == 'sports' %}
+    <img src="{% static 'images/sports1.webp' %}" alt="">
+    <img src="{% static 'images/sports2.webp' %}" alt="">
+    <img src="{% static 'images/sports3.webp' %}" alt="">
+    {% elif type == 'politcs' %}
+     <img src="{% static 'images/temples1.webp' %}" alt="">
+    <img src="{% static 'images/temples2.webp' %}" alt="">
+    <img src="{% static 'images/temples3.webp' %}" alt="">
+
+    {% endif %}
+    
+</body>
+</html>

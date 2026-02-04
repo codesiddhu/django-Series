@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>The Cart Items</h1>
+    {% if request.session.items %}
+    <table border="2">
+        <thead>
+            <th>Item Name</th>
+            <th>Quantity</th>
+        </thead>
+        {% for key,value in request.session.items %}
+        <tr>
+            <td>{{key}}</td>
+            <td>{{value}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% else %}
+    <p>No items in your shopping cart</p>
+    {% endif %}
+</body>
+    
+</body>
+</html>

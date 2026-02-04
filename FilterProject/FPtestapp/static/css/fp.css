@@ -1,0 +1,8 @@
+body{
+    background-color: yellow;
+}
+table{
+    width: 60%;
+    border-collapse: collapse;
+    text-align: center;
+}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{% static 'css/data.css' %}">
+</head>
+<body>
+    <h1>data inserted</h1>
+    <table border="2px">
+        <th>
+            <td>Roll</td>
+            <td>Name</td>
+            <td>Marks</td>
+            <td>Address</td>
+            <td>Email</td>
+            <td>Mobile</td>
+            
+        </th>
+        {% for data in mydata %}
+        <tr>
+            
+            <td>{{ data.roll }}</td>
+            <td>{{ data.name }}</td>
+            <td>{{ data.marks }}</td>
+            <td>{{ data.addr  }}</td>
+            <td>{{ data.email }}</td>
+            <td>{{ data.mobile }}</td>
+
+            {% endfor %}
+        </tr>
+    </table>
+</body>
+</html>

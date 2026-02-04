@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>table data </h1>
+    <a href="{% url 'update'%}"><button>Add records</button></a>
+    {% if data %}
+<table border="2" cellpadding="2" width="100%">
+    <thead>
+        <tr>
+            <td>Emp_ID</td>
+            <td>EmpName</td>
+            <td>Emp_Email</td>
+            <td>Emp_Address</td>
+            <td>Actions</td>
+        </tr>
+    </thead>
+
+    {% for emp in data %}
+<tr>
+  <td>{{ emp.empId }}</td>
+  <td>{{ emp.empName }}</td>
+  <td>{{ emp.empEmail }}</td>
+  <td>{{ emp.empAddress }}</td>
+  
+  <td>
+    <a href="{% url 'create' emp.empId %}">Update</a>
+    &nbsp;&nbsp;
+   <a href="{% url 'delete' emp.empId %}">Delete</a>
+
+  </td>
+</tr>
+{% endfor %}
+
+   
+</table>
+{% else %}
+<p>There is no data here..........</p>
+{% endif %}
+    
+</body>
+</html>

@@ -1,0 +1,23 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    background-color: yellow;
+    color: red;
+   
+}
+h1{
+    text-align: center;
+}
+div{
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+div ul li{
+    display: flex;
+    flex-direction: column;
+}

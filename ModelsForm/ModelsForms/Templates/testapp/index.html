@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>hello</h1>
+    {% if data %}
+    <h1>form data</h1>
+    <table border="2">
+        <tr>
+            <th>Name</th>
+            <th>dob</th>
+            <th>email</th>
+            <th>adress</th>
+        </tr>
+        {% for data in data %}
+        <tr>
+            <td>{{data.name}}</td>
+            <td>{{data.dob}}</td>
+            <td>{{data.email}}</td>
+            <td>{{data.address}}</td>
+        </tr>
+        {%endfor%}
+        
+    </table>
+    {% else%} 
+     
+    <p>sorry</p>
+    {% endif%}
+</body>
+</html>
